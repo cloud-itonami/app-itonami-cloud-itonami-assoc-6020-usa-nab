@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-6020-usa-nab
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nabbroadcastingrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6020-usa-nab")
+  (:iri-base "https://itonami.cloud/ns/nab-broadcasting-rule-catalog#")
+
+  (class :nab-broadcasting-rule-catalog/BroadcastingRule
+    (:extends [:kotoba/Resource])
+    (:implements [:nab-broadcasting-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nab-broadcasting-rule-catalog/entityId)
+    (:required [:nab-broadcasting-rule-catalog/entityId :nab-broadcasting-rule-catalog/ruleCode :nab-broadcasting-rule-catalog/ruleTitle :nab-broadcasting-rule-catalog/ruleBody :nab-broadcasting-rule-catalog/isicCode :nab-broadcasting-rule-catalog/effectiveDate :nab-broadcasting-rule-catalog/reviewStatus])
+    (:invariant "Every AssociationRule must reference exactly one ISIC code and one ISO 3166 country code; rules without both are rejected at assertion time.")
+    (:meaning "Declarative rule schema defining how association facts are structured and validated within the NAB catalog."))
+
+  (class :nab-broadcasting-rule-catalog/AssociationFact
+    (:extends [:kotoba/Resource])
+    (:implements [:nab-broadcasting-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nab-broadcasting-rule-catalog/entityId)
+    (:required [:nab-broadcasting-rule-catalog/entityId :nab-broadcasting-rule-catalog/factSource :nab-broadcasting-rule-catalog/factStatement :nab-broadcasting-rule-catalog/factTimestamp :nab-broadcasting-rule-catalog/isVerified :nab-broadcasting-rule-catalog/confidenceScore])
+    (:invariant "Facts are append-only; once asserted, a fact may only be superseded by a new fact with a later timestamp, never mutated in place.")
+    (:meaning "Kotoba S-form fact namespace that encodes industry association facts as immutable datascript transactions."))
+
+  (class :nab-broadcasting-rule-catalog/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:nab-broadcasting-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nab-broadcasting-rule-catalog/entityId)
+    (:required [:nab-broadcasting-rule-catalog/entityId :nab-broadcasting-rule-catalog/governorName :nab-broadcasting-rule-catalog/governorScope :nab-broadcasting-rule-catalog/lastAuditDate :nab-broadcasting-rule-catalog/auditLedgerEnabled :nab-broadcasting-rule-catalog/governanceLevel])
+    (:invariant "The governor must maintain a monotonically increasing audit sequence; any gap in the sequence triggers an automatic integrity alert.")
+    (:meaning "Governance authority that enforces rule lifecycle transitions and maintains the audit ledger integrity."))
+
+  (class :nab-broadcasting-rule-catalog/BroadcastingSegment
+    (:extends [:kotoba/Resource])
+    (:implements [:nab-broadcasting-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nab-broadcasting-rule-catalog/entityId)
+    (:required [:nab-broadcasting-rule-catalog/entityId :nab-broadcasting-rule-catalog/segmentCode :nab-broadcasting-rule-catalog/segmentName :nab-broadcasting-rule-catalog/regulatoryBody :nab-broadcasting-rule-catalog/memberCount :nab-broadcasting-rule-catalog/isActive])
+    (:invariant "Each segment must be a leaf node in the ISIC hierarchy or explicitly marked as a composite; orphan segments without parent linkage are inval")
+    (:meaning "Classification node mapping ISIC 6020 sub-segments to NAB rule applicability."))
+
+  (class :nab-broadcasting-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:nab-broadcasting-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nab-broadcasting-rule-catalog/entityId)
+    (:required [:nab-broadcasting-rule-catalog/entityId :nab-broadcasting-rule-catalog/entryHash :nab-broadcasting-rule-catalog/changeType :nab-broadcasting-rule-catalog/changedBy :nab-broadcasting-rule-catalog/changeTimestamp :nab-broadcasting-rule-catalog/previousVersion])
+    (:invariant "Each entry hash must be verifiable against the previous entry hash, forming a tamper-evident chain; broken chains halt all further writes.")
+    (:meaning "Immutable audit record ensuring traceability of all catalog changes for regulatory transparency."))
+
+  (class :nab-broadcasting-rule-catalog/MembershipRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:nab-broadcasting-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :nab-broadcasting-rule-catalog/entityId)
+    (:required [:nab-broadcasting-rule-catalog/entityId :nab-broadcasting-rule-catalog/memberName :nab-broadcasting-rule-catalog/memberType :nab-broadcasting-rule-catalog/joinDate :nab-broadcasting-rule-catalog/duesAmount :nab-broadcasting-rule-catalog/isCompliant])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of an NAB member organization and its association with broadcasting segments and rules."))
+
+  (relation :nab-broadcasting-rule-catalog/ruleAppliesToSegment
+    (:from :nab-broadcasting-rule-catalog/BroadcastingRule)
+    (:to :nab-broadcasting-rule-catalog/BroadcastingSegment)
+    (:foreign-key :nab-broadcasting-rule-catalog/entityId))
+
+  (relation :nab-broadcasting-rule-catalog/factGovernsRule
+    (:from :nab-broadcasting-rule-catalog/AssociationFact)
+    (:to :nab-broadcasting-rule-catalog/BroadcastingRule)
+    (:foreign-key :nab-broadcasting-rule-catalog/entityId))
+
+  (relation :nab-broadcasting-rule-catalog/governorOverseesFacts
+    (:from :nab-broadcasting-rule-catalog/ComplianceGovernor)
+    (:to :nab-broadcasting-rule-catalog/AssociationFact)
+    (:foreign-key :nab-broadcasting-rule-catalog/entityId))
+
+  (relation :nab-broadcasting-rule-catalog/ledgerRecordsChange
+    (:from :nab-broadcasting-rule-catalog/AuditLedgerEntry)
+    (:to :nab-broadcasting-rule-catalog/BroadcastingRule)
+    (:foreign-key :nab-broadcasting-rule-catalog/entityId))
+
+  (relation :nab-broadcasting-rule-catalog/memberBelongsToSegment
+    (:from :nab-broadcasting-rule-catalog/MembershipRecord)
+    (:to :nab-broadcasting-rule-catalog/BroadcastingSegment)
+    (:foreign-key :nab-broadcasting-rule-catalog/entityId))
+
+  (action :nab-broadcasting-rule-catalog/publish-broadcasting-rule
+    (:target :nab-broadcasting-rule-catalog/BroadcastingRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new broadcasting rule into the NAB catalog and creates an initial audit ledger entry."))
+
+  (action :nab-broadcasting-rule-catalog/assert-association-fact
+    (:target :nab-broadcasting-rule-catalog/AssociationFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Asserts a new Kotoba-encoded association fact into the datascript ledger for verification."))
+
+  (action :nab-broadcasting-rule-catalog/retire-rule-with-ledger
+    (:target :nab-broadcasting-rule-catalog/BroadcastingRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Retires an active broadcasting rule and records the retirement in the immutable audit ledger."))
+
+  (action :nab-broadcasting-rule-catalog/register-member-organization
+    (:target :nab-broadcasting-rule-catalog/MembershipRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new NAB member organization and links it to the appropriate broadcasting segment."))
+
+  (action :nab-broadcasting-rule-catalog/trigger-compliance-audit
+    (:target :nab-broadcasting-rule-catalog/ComplianceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new audit cycle for the compliance governor, updating the last audit timestamp."))
+
+)
