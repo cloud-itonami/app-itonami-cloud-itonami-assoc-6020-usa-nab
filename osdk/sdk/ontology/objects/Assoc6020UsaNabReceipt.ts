@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BroadcastingSegment } from './BroadcastingSegment.js';
-import type { AssociationFact } from './AssociationFact.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Assoc6020UsaNabSchemeEntry } from './Assoc6020UsaNabSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BroadcastingRule {
+export namespace Assoc6020UsaNabReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'reviewStatus'
-    | 'ruleBody'
-    | 'ruleCode'
-    | 'ruleTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicableRules: BroadcastingSegment.ObjectSet;
-    readonly changedRule: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly governedRule: $SingleLinkAccessor<AssociationFact>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6020UsaNabSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,21 +52,9 @@ export namespace BroadcastingRule {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,33 +70,39 @@ export namespace BroadcastingRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewStatus'
+     *   display name: 'ReceiptId'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleBody'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleBody: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCode'
+     *   display name: 'RootCid'
      */
-    readonly ruleCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace BroadcastingRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BroadcastingRule, BroadcastingRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6020UsaNabReceipt, Assoc6020UsaNabReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BroadcastingRule.Props = keyof BroadcastingRule.Props,
-  > = $Osdk.Instance<BroadcastingRule, OPTIONS, K>;
+    K extends keyof Assoc6020UsaNabReceipt.Props = keyof Assoc6020UsaNabReceipt.Props,
+  > = $Osdk.Instance<Assoc6020UsaNabReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BroadcastingRule.Props = keyof BroadcastingRule.Props,
+    K extends keyof Assoc6020UsaNabReceipt.Props = keyof Assoc6020UsaNabReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BroadcastingRule extends $ObjectTypeDefinition {
+export interface Assoc6020UsaNabReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BroadcastingRule';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc6020UsaNabReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BroadcastingRule.ObjectSet;
-    props: BroadcastingRule.Props;
-    linksType: BroadcastingRule.Links;
-    strictProps: BroadcastingRule.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'BroadcastingRule';
-    description: 'A single industry rule or best-practice entry published by the NAB for television or radio broadcasters.';
-    displayName: 'Broadcasting Rule';
+    objectSet: Assoc6020UsaNabReceipt.ObjectSet;
+    props: Assoc6020UsaNabReceipt.Props;
+    linksType: Assoc6020UsaNabReceipt.Links;
+    strictProps: Assoc6020UsaNabReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6020UsaNabReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6020-USA-NAB.';
+    displayName: 'ASSOC-6020-USA-NAB Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +160,24 @@ export interface BroadcastingRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<BroadcastingSegment, true>;
-      changedRule: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      governedRule: $ObjectMetadata.Link<AssociationFact, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6020UsaNabSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,21 +187,9 @@ export interface BroadcastingRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +205,39 @@ export interface BroadcastingRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewStatus'
+       *   display name: 'ReceiptId'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleBody'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleBody: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCode'
+       *   display name: 'RootCid'
        */
-      ruleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'SchemeEntryId'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface BroadcastingRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.BroadcastingRule';
+    rid: 'ri.Assoc6020UsaNabReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BroadcastingRule = {
+export const Assoc6020UsaNabReceipt = {
   type: 'object',
-  apiName: 'BroadcastingRule',
+  apiName: 'Assoc6020UsaNabReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BroadcastingRule',
+    rid: 'ri.Assoc6020UsaNabReceipt',
   },
-} satisfies BroadcastingRule & { internalDoNotUseMetadata: { rid: string } } as BroadcastingRule;
+} satisfies Assoc6020UsaNabReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc6020UsaNabReceipt;

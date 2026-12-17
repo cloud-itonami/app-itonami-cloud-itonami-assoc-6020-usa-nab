@@ -1,5 +1,3 @@
-export { assertAssociationFact } from './actions/assertAssociationFact.js';
-export { publishBroadcastingRule } from './actions/publishBroadcastingRule.js';
-export { registerMemberOrganization } from './actions/registerMemberOrganization.js';
-export { retireRuleWithLedger } from './actions/retireRuleWithLedger.js';
-export { triggerComplianceAudit } from './actions/triggerComplianceAudit.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
